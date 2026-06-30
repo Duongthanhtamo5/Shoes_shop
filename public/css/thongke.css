@@ -1,0 +1,54 @@
+/* Custom CSS dành riêng cho phân hệ Báo cáo thống kê */
+
+/* Định dạng các thẻ chỉ số (Cards) */
+.border-4 {
+    border-width: 4px !important;
+}
+
+.card-body .btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+}
+
+/* Định dạng khu vực chứa biểu đồ */
+#profitPieChart {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 🖨️ Cấu trúc hiển thị tối ưu khi In hoặc Xuất file PDF */
+.print-only {
+    display: none;
+}
+
+@media print {
+    /* Ẩn toàn bộ các phần không cần thiết khi in */
+    .no-print,
+    .sidebar,
+    .navbar-admin,
+    footer {
+        display: none !important;
+    }
+
+    /* Mở rộng nội dung ra toàn trang */
+    .main-content {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Hiển thị các tiêu đề ẩn phục vụ cho bản in */
+    .print-only {
+        display: block !important;
+    }
+
+    /* Định dạng lại khung viền bảng và thẻ khi in ra giấy */
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    body {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}

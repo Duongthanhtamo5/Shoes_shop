@@ -1,0 +1,37 @@
+/* public/css/client-style.css */
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* Định dạng thẻ tiêu đề thương hiệu Navbar */
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Hiệu ứng mượt mà khi hover vào khung sản phẩm */
+.product-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Giới hạn tỷ lệ ảnh sản phẩm hiển thị đều nhau */
+.product-img {
+    height: 250px;
+    object-fit: cover;
+    background-color: #f1f1f1;
+}
+
+
+/* Hiệu ứng đổi màu chữ tên sản phẩm khi di chuột */
+.hover-success:hover {
+    color: #198754 !important;
+}

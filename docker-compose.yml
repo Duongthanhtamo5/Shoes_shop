@@ -1,0 +1,58 @@
+version: '3.4'
+
+services:
+    ####################################################################################################
+    # PHP
+    ####################################################################################################
+    plugin_php:
+        container_name: php
+        build: ./docker/php
+        ports:
+            - "5473:5473"
+        volumes:
+            - ./:/var/www:cached
+        depends_on:
+            - plugin_db
+        networks:
+            - internal
+
+    ####################################################################################################
+    # NGINX
+    ####################################################################################################
+    plugin_nginx:
+        container_name: nginx
+        image: nginx:latest
+        ports:
+            - "83:80"
+        volumes:
+            - ./:/var/www
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+            - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+        depends_on:
+            - plugin_php
+        networks:
+            - internal
+
+    ####################################################################################################
+    # MYSQL
+    ####################################################################################################
+    plugin_db:
+        container_name: db
+        image: mysql:8.4.4
+        command: mysqld --character-set-server=utf8 --collation-server=utf8_unicode_ci --sql_mode=""
+        ports:
+            - "33060:3306"
+        restart: always
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+        volumes:
+            - db_data:/var/lib/mysql
+        networks:
+            - internal
+
+networks:
+    internal:
+        driver: bridge
+
+volumes:
+    db_data:
